@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在庫車両一覧 | オートコレクション</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, rgba(30, 60, 114, 0.85) 0%, rgba(42, 82, 152, 0.85) 100%), 
+                  url('https://images.unsplash.com/photo-1494976687768-f2e737279e2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+      background-attachment: fixed;
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      transition: opacity 0.3s;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* メインコンテンツ */
+    .main-content {
+      padding: 4rem 0;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-title h2 {
+      font-size: 2.2rem;
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .page-title p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* 車両グリッド */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .car-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+
+    .car-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .car-info {
+      padding: 1.5rem;
+    }
+
+    .car-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+    }
+
+    .car-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .car-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .car-detail-item strong {
+      color: #333;
+    }
+
+    /* フィルター・検索（将来的な拡張用） */
+    .filter-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .filter-section p {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    /* フッター */
+    footer {
+      background: linear-gradient(rgba(44, 62, 80, 0.92), rgba(44, 62, 80, 0.92)),
+                  url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+      background-attachment: fixed;
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      position: relative;
+      margin-top: 5rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-button {
+      display: inline-block;
+      margin-top: 1.5rem;
+    }
+
+    .contact-button img {
+      max-width: 200px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-button:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .page-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .cars-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      header,
+      footer {
+        background-attachment: scroll;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ヘッダー -->
+  <header>
+    <div class="container">
+      <h1>オートコレクション</h1>
+      <p>在庫車両一覧</p>
+      <a href="services.html" class="back-link">← 事業内容に戻る</a>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-content">
+    <div class="container">
+      <div class="page-title">
+        <h2>在庫車両一覧</h2>
+        <p>厳選された中古車をご覧いただけます。気になる車両がございましたら、お気軽にお問い合わせください。</p>
+      </div>
+
+      <!-- フィルターセクション（将来的な拡張用） -->
+      <div class="filter-section">
+        <p>詳細な検索やフィルター機能は準備中です。お気に入りの車両を見つけたら、公式LINEからお問い合わせください。</p>
+      </div>
+
+      <!-- 車両グリッド -->
+      <div class="cars-grid">
+        <!-- 車両カード1 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">トヨタ プリウス</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2020年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 30,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード2 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">ホンダ フィット</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2019年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 25,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード3 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">日産 リーフ</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2021年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 15,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード4 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">マツダ CX-5</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2020年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 35,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード5 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">スバル フォレスター</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2019年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 40,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード6 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">BMW 3シリーズ</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2018年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 50,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード7 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">メルセデス・ベンツ Cクラス</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2019年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 45,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード8 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">アウディ A4</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2020年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 30,000km</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 車両カード9 -->
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="中古車" class="car-image">
+          <div class="car-info">
+            <div class="car-name">レクサス IS</div>
+            <div class="car-details">
+              <div class="car-detail-item"><strong>年式:</strong> 2018年</div>
+              <div class="car-detail-item"><strong>走行距離:</strong> 55,000km</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <div class="container">
+      <p><strong>お問い合わせについて</strong></p>
+      <p>気になる車両がございましたら、公式LINEからお気軽にお問い合わせください。</p>
+      <div class="contact-button">
+        <a href="#">
+          <img src="LINE_ID.png" alt="公式LINEで相談する">
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
