@@ -141,6 +141,10 @@
       gap: 1.5rem;
       margin-top: 2rem;
       text-align: left;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
     }
 
     .summary-feature {
@@ -149,6 +153,11 @@
       border-radius: 10px;
       border-left: 4px solid #2a5298;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .summary-feature h3 {
@@ -159,6 +168,8 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .summary-feature p {
@@ -465,6 +476,7 @@
       .summary-content {
         padding: 0 1rem;
         width: 100%;
+        max-width: 100%;
         box-sizing: border-box;
       }
 
@@ -484,13 +496,21 @@
       }
 
       .summary-features {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
         gap: 1rem;
         margin-top: 1.5rem;
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+        min-width: 0;
       }
 
       .summary-feature {
         padding: 1.2rem;
+        max-width: 100%;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
       }
 
       .summary-feature h3 {
