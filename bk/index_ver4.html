@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事業内容 | オートコレクション</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ヒーローセクション - インパクトのあるトップ */
+    .hero-section {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 900px;
+      padding: 2rem;
+    }
+
+    .company-name {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.1em;
+      animation: fadeInUp 1s ease-out;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .company-tagline {
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* トップ要約セクション */
+    .summary {
+      background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
+                  url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2083&q=80') center/cover;
+      background-attachment: scroll;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 4rem 0;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+      position: relative;
+    }
+
+    .summary-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .summary-content h2 {
+      font-size: 2rem;
+      color: #1e3c72;
+      margin-bottom: 1.5rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .summary-content p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 2;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* LINE相談セクション */
+    .line-section {
+      background: linear-gradient(135deg, #00c300 0%, #06c755 100%);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .line-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+    }
+
+    .line-reasons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .reason-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .reason-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .reason-card p {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .line-button {
+      display: inline-block;
+      margin-top: 3rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .line-button img {
+      max-width: 250px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .line-button:hover {
+      transform: translateY(-3px);
+    }
+
+    .line-button:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    }
+
+    /* 事業カードセクション */
+    .services-section {
+      padding: 5rem 0;
+      background: linear-gradient(rgba(248, 249, 250, 0.92), rgba(248, 249, 250, 0.92)),
+                  url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+      background-attachment: scroll;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .services-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+      font-weight: 700;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 4px solid #2a5298;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #2a5298, #1e3c72);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+
+    .service-card h3 {
+      font-size: 1.8rem;
+      color: #1e3c72;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: #666;
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .service-details {
+      margin-top: 1.5rem;
+    }
+
+    .service-details h4 {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .service-details ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .service-details li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: #555;
+    }
+
+    .service-details li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #2a5298;
+      font-weight: bold;
+    }
+
+    .service-note {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f0f7ff;
+      border-left: 4px solid #2a5298;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .reservation-badge {
+      display: inline-block;
+      background: #ff6b6b;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .service-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 3px 10px rgba(42, 82, 152, 0.3);
+      text-align: center;
+      width: 100%;
+    }
+
+    .service-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(42, 82, 152, 0.4);
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    }
+
+    .service-button::after {
+      content: ' →';
+      margin-left: 0.5rem;
+      transition: margin-left 0.3s;
+    }
+
+    .service-button:hover::after {
+      margin-left: 1rem;
+    }
+
+    /* フッター */
+    footer {
+      background: linear-gradient(rgba(44, 62, 80, 0.92), rgba(44, 62, 80, 0.92)),
+                  url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+      background-attachment: scroll;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* デスクトップでパララックス効果を適用 */
+    @media (min-width: 769px) {
+      .hero-section {
+        background-attachment: fixed;
+      }
+      .summary {
+        background-attachment: fixed;
+      }
+      .services-section {
+        background-attachment: fixed;
+      }
+      footer {
+        background-attachment: fixed;
+      }
+    }
+
+    /* モバイルでは確実にscrollにする */
+    @media (max-width: 768px) {
+      .hero-section {
+        background-attachment: scroll !important;
+        min-height: 400px;
+        height: 60vh;
+        padding: 1rem;
+      }
+      .hero-section::before {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4));
+      }
+
+      .hero-content {
+        padding: 1rem;
+        width: 100%;
+      }
+
+      .company-name {
+        font-size: 2.2rem;
+        white-space: nowrap;
+        letter-spacing: 0.05em;
+        overflow: visible;
+        text-overflow: clip;
+      }
+
+      .company-tagline {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        word-break: keep-all;
+      }
+
+      .hero-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+
+      .summary {
+        padding: 3rem 0;
+      }
+
+      .summary-content {
+        padding: 0 1rem;
+      }
+
+      .summary-content h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.2rem;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      .summary-content p {
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      .line-section {
+        padding: 3rem 0;
+      }
+
+      .line-section h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .services-section {
+        padding: 3rem 0;
+      }
+
+      .services-section h2 {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+        padding: 0 1rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .service-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .service-card h3 {
+        font-size: 1.5rem;
+      }
+
+      .service-card p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        word-break: keep-all;
+      }
+
+      .line-reasons {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .reason-card {
+        padding: 1.5rem;
+      }
+
+      .reason-card h3 {
+        font-size: 1.3rem;
+      }
+
+      .reason-card p {
+        font-size: 0.95rem;
+        word-break: keep-all;
+      }
+
+      .line-button img {
+        max-width: 200px;
+      }
+
+      footer {
+        padding: 2rem 0;
+      }
+
+      footer p {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+        word-break: keep-all;
+      }
+    }
+
+    /* 小さなスマホ向けの追加調整 */
+    @media (max-width: 480px) {
+      .company-name {
+        font-size: 1.8rem;
+        letter-spacing: 0.03em;
+      }
+
+      .company-tagline {
+        font-size: 1rem;
+      }
+
+      .hero-description {
+        font-size: 0.85rem;
+      }
+
+      .summary-content h2 {
+        font-size: 1.4rem;
+      }
+
+      .summary-content p {
+        font-size: 0.9rem;
+      }
+
+      .service-card {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ヒーローセクション -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="company-name">オートコレクション</h1>
+      <p class="company-tagline">中古車販売・買取専門店</p>
+      <p class="hero-description">厳選された中古車と、お客様のカーライフをトータルにサポートするサービスをご提供しています</p>
+    </div>
+  </section>
+
+  <!-- トップ要約セクション -->
+  <section class="summary">
+    <div class="container">
+      <div class="summary-content">
+        <h2>私たちについて</h2>
+        <p>オートコレクションでは、厳選した中古車の販売から買取、メンテナンスまで、お客様のカーライフをトータルにサポートしています。</p>
+        <p>年式・走行距離・修復歴などの基本情報を明確にし、安心してご検討いただける車両のみを取り扱い、公式LINEからいつでもお気軽にお問い合わせいただけます。</p>
+        <p>「まずは話だけ聞きたい」「予算感を相談したい」といった段階でも問題ありません。お気軽にご連絡ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINE相談セクション -->
+  <section class="line-section">
+    <div class="container">
+      <h2>公式LINEで相談する理由</h2>
+      <div class="line-reasons">
+        <div class="reason-card">
+          <h3>📸 写真で簡単相談</h3>
+          <p>お車の状態が分かる写真を送るだけで、すぐに概算や見積もりをご案内。複雑な手続きは不要です。</p>
+        </div>
+        <div class="reason-card">
+          <h3>⏰ いつでも対応</h3>
+          <p>ご都合の良い時間にメッセージを送信。営業時間を気にせず、お気軽にお問い合わせいただけます。</p>
+        </div>
+        <div class="reason-card">
+          <h3>🚫 しつこい営業なし</h3>
+          <p>金額にご納得いただけた場合のみ、次のステップをご案内。無理な営業や押し付けは一切ありません。</p>
+        </div>
+      </div>
+      <a href="#" class="line-button">
+        <img src="LINE_ID.png" alt="公式LINEで相談する">
+      </a>
+    </div>
+  </section>
+
+  <!-- 事業カードセクション -->
+  <section class="services-section">
+    <div class="container">
+      <h2>事業内容</h2>
+      <div class="services-grid">
+        <!-- 中古車販売 -->
+        <div class="service-card">
+          <h3>中古車販売</h3>
+          <p>厳選した中古車の販売を行っております。年式・走行距離・修復歴などの基本情報を明確にし、安心してご検討いただける車両のみを取り扱っています。</p>
+          <div class="service-details">
+            <h4>ご相談の流れ</h4>
+            <ul>
+              <li>在庫車両一覧をご確認</li>
+              <li>気になる車両を公式LINEからお問い合わせ</li>
+              <li>詳細のご案内・ご相談</li>
+              <li>ご来店・ご成約</li>
+            </ul>
+          </div>
+          <div class="service-note">
+            <strong>掲載前の車両や最新の入庫情報</strong>についても、公式LINEからお気軽にお問い合わせいただけます。
+          </div>
+          <a href="zaiko.html" class="service-button">在庫車両一覧を見る</a>
+        </div>
+
+        <!-- 中古車買取 -->
+        <div class="service-card">
+          <h3>中古車買取</h3>
+          <p>お車の買取も行っております。まずはお車の基本情報とお写真をお送りいただくことで、概算のご案内が可能です。</p>
+          <div class="service-details">
+            <h4>お送りいただく内容</h4>
+            <ul>
+              <li>車種・型式</li>
+              <li>年式</li>
+              <li>走行距離</li>
+              <li>お車の外観・内装写真（数枚）</li>
+            </ul>
+          </div>
+          <div class="service-note">
+            公式LINEから簡単に送信でき、しつこい営業等は行いません。「売るか迷っている」「相場だけ知りたい」という方もお気軽にご相談ください。
+          </div>
+        </div>
+
+        <!-- 板金塗装 -->
+        <div class="service-card">
+          <h3>板金塗装</h3>
+          <p>小さな擦り傷からへこみ修理まで、板金塗装のご相談を承っております。まずはお車の状態が分かる写真をお送りいただき、お見積もりから対応いたします。</p>
+          <div class="service-details">
+            <h4>対応内容例</h4>
+            <ul>
+              <li>バンパーの擦り傷</li>
+              <li>ドア・フェンダーのへこみ</li>
+              <li>軽度の事故修理 など</li>
+            </ul>
+          </div>
+          <div class="service-note">
+            写真を確認後、修理内容・費用目安をご案内いたします。現車確認が必要な場合も、事前にご説明いたしますのでご安心ください。
+          </div>
+        </div>
+
+        <!-- オイル交換 -->
+        <div class="service-card">
+          <span class="reservation-badge">完全予約制</span>
+          <h3>オイル交換</h3>
+          <p>オイル交換は完全予約制にて対応しております。事前に公式LINEからご予約をお願いいたします。</p>
+          <div class="service-details">
+            <h4>ご予約時にお知らせください</h4>
+            <ul>
+              <li>車種</li>
+              <li>希望日時</li>
+              <li>その他ご要望（銘柄指定など）</li>
+            </ul>
+          </div>
+          <div class="service-note">
+            待ち時間を最小限にし、スムーズな作業を心がけております。
+          </div>
+        </div>
+
+        <!-- タイヤ交換 -->
+        <div class="service-card">
+          <span class="reservation-badge">完全予約制</span>
+          <h3>タイヤ交換</h3>
+          <p>タイヤ交換も完全予約制となります。季節の履き替えやタイヤ交換をご希望の方は、公式LINEよりご連絡ください。</p>
+          <div class="service-details">
+            <h4>対応内容</h4>
+            <ul>
+              <li>夏タイヤ／冬タイヤの履き替え</li>
+              <li>持ち込みタイヤ交換</li>
+            </ul>
+          </div>
+          <div class="service-note">
+            事前に車種・タイヤサイズをお知らせいただけると、よりスムーズに対応可能です。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="container">
+      <p><strong>お問い合わせについて</strong></p>
+      <p>各サービスのお問い合わせ・ご予約は、公式LINEからのみ承っております。</p>
+      <p style="margin-top: 1rem;">写真の送付や簡単なご相談も可能ですので、まずはお気軽にご連絡ください。</p>
+    </div>
+  </footer>
+</body>
+</html>
+

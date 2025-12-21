@@ -18,11 +18,12 @@
       background-color: #f8f9fa;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+      }
 
     /* ヒーローセクション - インパクトのあるトップ */
     .hero-section {
@@ -132,6 +133,40 @@
       line-height: 2;
       word-break: keep-all;
       overflow-wrap: break-word;
+    }
+
+    .summary-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .summary-feature {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #2a5298;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .summary-feature h3 {
+      font-size: 1.3rem;
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .summary-feature p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
+      word-break: keep-all;
     }
 
     /* LINE相談セクション */
@@ -429,6 +464,8 @@
 
       .summary-content {
         padding: 0 1rem;
+        width: 100%;
+        box-sizing: border-box;
       }
 
       .summary-content h2 {
@@ -444,6 +481,24 @@
         margin-bottom: 1rem;
         word-break: keep-all;
         overflow-wrap: break-word;
+      }
+
+      .summary-features {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .summary-feature {
+        padding: 1.2rem;
+      }
+
+      .summary-feature h3 {
+        font-size: 1.1rem;
+      }
+
+      .summary-feature p {
+        font-size: 0.9rem;
       }
 
       .line-section {
@@ -470,6 +525,8 @@
         grid-template-columns: 1fr;
         gap: 1.5rem;
         padding: 0 1rem;
+        width: 100%;
+        box-sizing: border-box;
       }
 
       .service-card {
@@ -490,6 +547,8 @@
         grid-template-columns: 1fr;
         gap: 1.5rem;
         padding: 0 1rem;
+        width: 100%;
+        box-sizing: border-box;
       }
 
       .reason-card {
@@ -563,10 +622,30 @@
   <section class="summary">
     <div class="container">
       <div class="summary-content">
-        <h2>私たちについて</h2>
-        <p>オートコレクションでは、厳選した中古車の販売から買取、メンテナンスまで、お客様のカーライフをトータルにサポートしています。</p>
-        <p>年式・走行距離・修復歴などの基本情報を明確にし、安心してご検討いただける車両のみを取り扱い、公式LINEからいつでもお気軽にお問い合わせいただけます。</p>
-        <p>「まずは話だけ聞きたい」「予算感を相談したい」といった段階でも問題ありません。お気軽にご連絡ください。</p>
+        <h2>オートコレクションについて</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.1rem; color: #666;">お客様のカーライフをトータルにサポートします</p>
+        
+        <div class="summary-features">
+          <div class="summary-feature">
+            <h3>🚗 厳選された中古車</h3>
+            <p>年式・走行距離・修復歴などの基本情報を明確にし、安心してご検討いただける車両のみを取り扱っています</p>
+          </div>
+          
+          <div class="summary-feature">
+            <h3>💰 中古車の買取</h3>
+            <p>お車の買取も行っております。公式LINEから簡単に概算をご案内いたします</p>
+          </div>
+          
+          <div class="summary-feature">
+            <h3>🔧 メンテナンス</h3>
+            <p>板金塗装、オイル交換、タイヤ交換など、お車のメンテナンスも承っております</p>
+          </div>
+          
+          <div class="summary-feature">
+            <h3>💬 公式LINEで気軽に相談</h3>
+            <p>「まずは話だけ聞きたい」「予算感を相談したい」といった段階でもお気軽にご連絡ください</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
