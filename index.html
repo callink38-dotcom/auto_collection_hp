@@ -284,6 +284,9 @@
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 2rem;
       margin-top: 3rem;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .service-card {
@@ -296,6 +299,9 @@
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(10px);
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .service-card::before {
@@ -324,10 +330,15 @@
       color: #666;
       margin-bottom: 1.5rem;
       line-height: 1.8;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .service-details {
       margin-top: 1.5rem;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .service-details h4 {
@@ -335,11 +346,14 @@
       color: #333;
       margin-bottom: 1rem;
       font-weight: 600;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .service-details ul {
       list-style: none;
       padding-left: 0;
+      max-width: 100%;
     }
 
     .service-details li {
@@ -347,6 +361,8 @@
       padding-left: 1.5rem;
       position: relative;
       color: #555;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .service-details li::before {
@@ -365,6 +381,9 @@
       border-radius: 5px;
       font-size: 0.95rem;
       color: #555;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      max-width: 100%;
     }
 
     .reservation-badge {
@@ -556,15 +575,21 @@
       }
 
       .services-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
         gap: 1.5rem;
         padding: 0 1rem;
         width: 100%;
+        max-width: 100%;
         box-sizing: border-box;
+        min-width: 0;
       }
 
       .service-card {
-        padding: 2rem 1.5rem;
+        padding: 1.5rem 1rem;
+        max-width: 100%;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
       }
 
       .service-card h3 {
@@ -575,6 +600,30 @@
         font-size: 0.95rem;
         line-height: 1.7;
         word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      .service-details {
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .service-details h4 {
+        font-size: 1rem;
+      }
+
+      .service-details li {
+        font-size: 0.9rem;
+      }
+
+      .service-note {
+        font-size: 0.85rem;
+        padding: 0.8rem;
+      }
+
+      .service-button {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.5rem;
       }
 
       .line-reasons {
@@ -693,7 +742,7 @@
   <!-- LINE相談セクション -->
   <section class="line-section">
     <div class="container">
-      <h2>公式LINEで相談する理由</h2>
+      <h2>公式LINEにてお気軽にご相談ください</h2>
       <div class="line-reasons">
         <div class="reason-card">
           <h3>📸 写真で簡単相談</h3>
