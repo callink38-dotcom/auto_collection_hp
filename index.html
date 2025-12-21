@@ -67,6 +67,9 @@
       text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
       letter-spacing: 0.1em;
       animation: fadeInUp 1s ease-out;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .company-tagline {
@@ -118,6 +121,8 @@
       font-size: 2rem;
       color: #1e3c72;
       margin-bottom: 1.5rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .summary-content p {
@@ -125,6 +130,8 @@
       color: #555;
       margin-bottom: 1rem;
       line-height: 2;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     /* LINE相談セクション */
@@ -383,47 +390,161 @@
     @media (max-width: 768px) {
       .hero-section {
         background-attachment: scroll !important;
+        min-height: 400px;
+        height: 60vh;
+        padding: 1rem;
       }
       .hero-section::before {
         background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4));
       }
-    }
 
-    /* レスポンシブ */
-    @media (max-width: 768px) {
-      .hero-section {
-        min-height: 400px;
-        height: 60vh;
+      .hero-content {
+        padding: 1rem;
+        width: 100%;
       }
 
       .company-name {
-        font-size: 3rem;
+        font-size: 2.2rem;
+        white-space: nowrap;
+        letter-spacing: 0.05em;
+        overflow: visible;
+        text-overflow: clip;
       }
 
       .company-tagline {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        word-break: keep-all;
       }
 
       .hero-description {
-        font-size: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        word-break: keep-all;
       }
 
-      .summary-content h2,
-      .line-section h2,
+      .summary {
+        padding: 3rem 0;
+      }
+
+      .summary-content {
+        padding: 0 1rem;
+      }
+
+      .summary-content h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.2rem;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      .summary-content p {
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      .line-section {
+        padding: 3rem 0;
+      }
+
+      .line-section h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .services-section {
+        padding: 3rem 0;
+      }
+
       .services-section h2 {
-        font-size: 1.8rem;
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+        padding: 0 1rem;
       }
 
       .services-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .service-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .service-card h3 {
+        font-size: 1.5rem;
+      }
+
+      .service-card p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        word-break: keep-all;
       }
 
       .line-reasons {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+
+      .reason-card {
+        padding: 1.5rem;
+      }
+
+      .reason-card h3 {
+        font-size: 1.3rem;
+      }
+
+      .reason-card p {
+        font-size: 0.95rem;
+        word-break: keep-all;
       }
 
       .line-button img {
         max-width: 200px;
+      }
+
+      footer {
+        padding: 2rem 0;
+      }
+
+      footer p {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+        word-break: keep-all;
+      }
+    }
+
+    /* 小さなスマホ向けの追加調整 */
+    @media (max-width: 480px) {
+      .company-name {
+        font-size: 1.8rem;
+        letter-spacing: 0.03em;
+      }
+
+      .company-tagline {
+        font-size: 1rem;
+      }
+
+      .hero-description {
+        font-size: 0.85rem;
+      }
+
+      .summary-content h2 {
+        font-size: 1.4rem;
+      }
+
+      .summary-content p {
+        font-size: 0.9rem;
+      }
+
+      .service-card {
+        padding: 1.5rem 1rem;
       }
     }
   </style>
