@@ -24,33 +24,77 @@
       padding: 0 20px;
     }
 
-    /* ヘッダー */
-    header {
-      background: linear-gradient(135deg, rgba(30, 60, 114, 0.85) 0%, rgba(42, 82, 152, 0.85) 100%), 
-                  url('https://images.unsplash.com/photo-1494976687768-f2e737279e2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
-      background-attachment: fixed;
-      color: white;
-      padding: 2rem 0;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    /* ヒーローセクション - インパクトのあるトップ */
+    .hero-section {
       position: relative;
+      height: 70vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
     }
 
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      font-weight: 700;
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+                  url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+      background-attachment: fixed;
+      z-index: 1;
     }
 
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 900px;
+      padding: 2rem;
+    }
+
+    .company-name {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.1em;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .company-tagline {
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* トップ要約セクション */
     .summary {
-      background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
-                  url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2083&q=80') center/cover;
+      background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
+                  url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2083&q=80') center/cover;
       background-attachment: fixed;
       padding: 4rem 0;
       text-align: center;
@@ -308,8 +352,16 @@
 
     /* レスポンシブ */
     @media (max-width: 768px) {
-      header h1 {
-        font-size: 2rem;
+      .company-name {
+        font-size: 3rem;
+      }
+
+      .company-tagline {
+        font-size: 1.4rem;
+      }
+
+      .hero-description {
+        font-size: 1rem;
       }
 
       .summary-content h2,
@@ -330,18 +382,9 @@
         max-width: 200px;
       }
 
-      header {
-        background-attachment: scroll;
-      }
-
-      .summary {
-        background-attachment: scroll;
-      }
-
-      .services-section {
-        background-attachment: scroll;
-      }
-
+      .hero-section,
+      .summary,
+      .services-section,
       footer {
         background-attachment: scroll;
       }
@@ -349,13 +392,15 @@
   </style>
 </head>
 <body>
-  <!-- ヘッダー -->
-  <header>
-    <div class="container">
-      <h1>オートコレクション</h1>
-      <p>あなたのカーライフをトータルサポート</p>
+  <!-- ヒーローセクション -->
+  <section class="hero-section">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+      <h1 class="company-name">オートコレクション</h1>
+      <p class="company-tagline">中古車販売・買取専門店</p>
+      <p class="hero-description">厳選された中古車と、お客様のカーライフをトータルにサポートするサービスをご提供しています</p>
     </div>
-  </header>
+  </section>
 
   <!-- トップ要約セクション -->
   <section class="summary">

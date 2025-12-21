@@ -26,20 +26,29 @@
 
     /* ヘッダー */
     header {
-      background: linear-gradient(135deg, rgba(30, 60, 114, 0.85) 0%, rgba(42, 82, 152, 0.85) 100%), 
-                  url('https://images.unsplash.com/photo-1494976687768-f2e737279e2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
       background-attachment: fixed;
       color: white;
-      padding: 3rem 0;
+      padding: 4rem 0;
       text-align: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       position: relative;
     }
 
     header h1 {
-      font-size: 2.5rem;
+      font-size: 4rem;
       margin-bottom: 0.5rem;
-      font-weight: 700;
+      font-weight: 900;
+      text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.1em;
+    }
+
+    header .tagline {
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
     }
 
     header p {
@@ -195,7 +204,11 @@
     /* レスポンシブ */
     @media (max-width: 768px) {
       header h1 {
-        font-size: 2rem;
+        font-size: 2.5rem;
+      }
+
+      header .tagline {
+        font-size: 1.2rem;
       }
 
       .page-title h2 {
@@ -225,6 +238,7 @@
   <header>
     <div class="container">
       <h1>オートコレクション</h1>
+      <p class="tagline">中古車販売・買取専門店</p>
       <p>在庫車両一覧</p>
       <a href="services.html" class="back-link">← 事業内容に戻る</a>
     </div>
